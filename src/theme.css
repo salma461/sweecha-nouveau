@@ -1,0 +1,180 @@
+/* Thème Sweecha : esprit « maison de pâtisserie ».
+   Blanc, prune foncé, framboise ; angles droits, filets fins, beaucoup d'air. */
+
+/* ---------- 1. Couleurs et polices ---------- */
+:root {
+  --encre: #2b1a20;
+  --framboise: #9c1f4f;
+  --framboise-fonce: #741539;
+  --poudre: #f4dfe3;
+  --porcelaine: #faf6f5;
+  --filet: #e8dcde;
+  --titres: 'Bodoni Moda', Didot, Georgia, serif;
+
+  --bs-body-bg: #fff;
+  --bs-body-color: var(--encre);
+  --bs-body-font-family: 'Jost', 'Segoe UI', sans-serif;
+  --bs-body-font-weight: 300;
+  --bs-link-color-rgb: 156, 31, 79;
+  --bs-link-hover-color-rgb: 116, 21, 57;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+}
+h1, h2, h3, .logo { font-family: var(--titres); font-weight: 400; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+:focus-visible { outline: 2px solid var(--framboise); outline-offset: 3px; }
+
+/* ---------- 2. Boutons et formulaires ---------- */
+.btn { border-radius: 0; font-weight: 400; --bs-btn-padding-x: 1.75rem; --bs-btn-padding-y: .7rem; }
+.btn-rose {
+  --bs-btn-bg: var(--encre); --bs-btn-border-color: var(--encre); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--framboise); --bs-btn-hover-border-color: var(--framboise); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--framboise-fonce); --bs-btn-active-color: #fff; --bs-btn-active-border-color: var(--framboise-fonce);
+  --bs-btn-disabled-bg: #a99ea1; --bs-btn-disabled-border-color: #a99ea1; --bs-btn-disabled-color: #fff;
+}
+.btn-outline-rose {
+  --bs-btn-color: var(--encre); --bs-btn-border-color: var(--encre);
+  --bs-btn-hover-bg: var(--encre); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--encre); --bs-btn-active-color: #fff;
+}
+.form-control, .form-select { border-radius: 0; border-color: #cdbec1; padding: .65rem .9rem; }
+.form-control:focus, .form-select:focus { border-color: var(--encre); box-shadow: 0 0 0 1px var(--encre); }
+.badge { border-radius: 0; font-weight: 400; }
+.text-bg-success { background: #e5efe2 !important; color: #2f5a2a !important; }
+.text-bg-secondary { background: #eee9ea !important; color: #5d5054 !important; }
+
+/* ---------- 3. En-tête ---------- */
+.bandeau { background: var(--encre); color: #fff; text-align: center; font-size: .85rem; padding: .4rem 1rem; margin: 0; }
+.entete { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--filet); }
+.barre { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 1.1rem; transition: padding .25s; }
+.logo { grid-column: 2; font-size: 2.3rem; letter-spacing: .04em; color: var(--encre); text-decoration: none; transition: font-size .25s; }
+.compact .barre { padding-block: .4rem; }
+.compact .logo { font-size: 1.6rem; }
+.actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 1.25rem; font-size: .95rem; }
+.actions button, .actions a, .burger { background: none; border: 0; padding: .25rem 0; color: var(--encre); text-decoration: none; }
+.pastille {
+  display: inline-block; min-width: 1.4rem; padding: 0 .3rem; border-radius: 1rem;
+  background: var(--framboise); color: #fff; font-size: .75rem; text-align: center;
+  animation: rebond .4s;
+}
+@keyframes rebond { 50% { transform: scale(1.35); } }
+
+.burger { display: none; justify-self: start; }
+.menu { display: flex; justify-content: center; gap: 2.75rem; }
+.menu > a, .deroulant > a {
+  display: block; padding: .6rem 0; color: var(--encre); text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.menu > a:hover, .deroulant:hover > a, .menu .active { border-bottom-color: var(--framboise); }
+.deroulant { position: relative; }
+.sous-menu {
+  position: absolute; top: 100%; left: 50%; translate: -50% 0; min-width: 14rem;
+  background: #fff; border: 1px solid var(--filet); padding: .5rem 0;
+  visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s;
+}
+.deroulant:hover .sous-menu, .deroulant:focus-within .sous-menu { visibility: visible; opacity: 1; }
+.sous-menu a { display: block; padding: .5rem 1.25rem; color: var(--encre); text-decoration: none; }
+.sous-menu a:hover { background: var(--porcelaine); color: var(--framboise); }
+
+/* ---------- 4. Diaporama ---------- */
+.diaporama { display: grid; position: relative; }
+/* toutes les diapos sont superposées : on fait un fondu entre elles */
+.diapo { grid-area: 1 / 1; display: flex; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
+.diapo.active { opacity: 1; visibility: visible; }
+.diapo-contenu { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; padding-block: 2.5rem 4.5rem; }
+.diapo h2 { font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.08; }
+.diapo p { font-size: 1.15rem; margin-block: 1rem 1.75rem; }
+.diapo img { width: 100%; max-height: 27rem; }
+.commandes { position: absolute; bottom: 1.25rem; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: .6rem; }
+.trait { width: 2.5rem; height: 1.25rem; border: 0; padding: 0; background: linear-gradient(#2b1a2040, #2b1a2040) center / 100% 2px no-repeat; }
+.trait.actif { background-image: linear-gradient(var(--encre), var(--encre)); }
+.pause { background: none; border: 0; font-size: .85rem; color: var(--encre); margin-left: .5rem; }
+
+/* ---------- 5. Accueil ---------- */
+.section { padding-block: 4.5rem; }
+.titre-section { text-align: center; font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 2.5rem; }
+.univers { display: block; text-align: center; color: var(--encre); text-decoration: none; }
+.univers img, .univers .vide { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.univers .vide { display: flex; align-items: center; justify-content: center; background: var(--porcelaine); font-family: var(--titres); font-size: 1.4rem; }
+.univers h3 { font-size: 1.35rem; margin: 1rem 0 0; }
+.univers p { font-size: .85rem; margin: 0; color: var(--framboise); }
+.univers:hover h3 { text-decoration: underline; text-underline-offset: .3rem; }
+.maison { background: var(--encre); color: #fff; text-align: center; padding-block: 5rem; }
+.maison p { max-width: 34rem; margin: 1rem auto 0; }
+.reveler { opacity: 0; translate: 0 1.5rem; transition: opacity .7s, translate .7s; }
+.reveler.visible { opacity: 1; translate: 0 0; }
+
+/* ---------- 6. Produits ---------- */
+.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 2rem; border-bottom: 1px solid var(--filet); margin-bottom: 1.5rem; }
+.filtre { background: none; border: 0; border-bottom: 2px solid transparent; padding: .6rem 0; margin-bottom: -1px; color: var(--encre); text-decoration: none; }
+.filtre:hover, .filtre.actif { border-bottom-color: var(--encre); color: var(--encre); }
+
+.produit { display: block; height: 100%; text-align: center; color: var(--encre); text-decoration: none; }
+.produit:hover { color: var(--encre); }
+.cadre { position: relative; overflow: hidden; margin-bottom: .9rem; }
+.photo { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.cadre .photo { transition: scale .5s; }
+.produit:hover .photo { scale: 1.05; }
+.voir { position: absolute; left: 0; right: 0; bottom: 0; background: var(--encre); color: #fff; padding: .6rem; translate: 0 100%; transition: translate .3s; }
+.produit:hover .voir, .produit:focus-visible .voir { translate: 0 0; }
+.categorie { font-size: .85rem; color: #806a71; margin: 0; }
+.produit h3 { font-size: 1.25rem; margin: .15rem 0 .35rem; }
+.prix { margin-bottom: .35rem; }
+
+/* cartes grises pendant le chargement */
+.squelette { aspect-ratio: 1; background: linear-gradient(100deg, var(--porcelaine) 40%, #f0e7e8 50%, var(--porcelaine) 60%) 0 / 300% 100%; animation: briller 1.4s linear infinite; }
+@keyframes briller { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---------- 7. Détail et commande ---------- */
+.retour { display: inline-block; margin-bottom: 1.5rem; }
+.compteur { display: flex; }
+.compteur button { width: 2.8rem; border: 1px solid #cdbec1; background: #fff; color: var(--encre); font-size: 1.2rem; }
+.compteur button:disabled { color: #c3b5b9; }
+.compteur input { text-align: center; border-inline: 0; min-width: 0; appearance: textfield; }
+.compteur input::-webkit-inner-spin-button { appearance: none; }
+.prix-total { font-family: var(--titres); font-size: 2rem; margin-block: 1.5rem .75rem; }
+
+/* ---------- 8. Panier ---------- */
+.ligne-panier { padding-block: 1rem; border-bottom: 1px solid var(--filet); }
+.ligne-panier .photo { width: 80px; }
+.ligne-panier h2, .ligne-panier h3 { font-size: 1.05rem; }
+.vignette { width: 80px; flex: none; }
+.tiroir {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0;
+  width: min(26rem, 100%); height: 100%; max-height: 100%; color: var(--encre);
+}
+.tiroir[open] { animation: glisser .3s ease-out; }
+.tiroir::backdrop { background: #2b1a2066; }
+@keyframes glisser { from { translate: 100% 0; } }
+.tiroir-contenu { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; }
+.tiroir-liste { flex: 1; overflow-y: auto; }
+
+/* ---------- 9. Pages 404 et pied de page ---------- */
+.hero { background: var(--porcelaine); }
+.pied { background: var(--porcelaine); border-top: 1px solid var(--filet); padding-block: 3.5rem 1.5rem; }
+.pied h2 { font-size: 1.1rem; margin-bottom: .75rem; }
+.pied a { display: block; color: var(--encre); text-decoration: none; padding-block: .15rem; }
+.pied a:hover { text-decoration: underline; }
+.pied .logo { font-size: 2rem; margin-bottom: .5rem; }
+.mention { border-top: 1px solid var(--filet); margin: 2.5rem 0 0; padding-top: 1rem; text-align: center; font-size: .85rem; }
+
+/* ---------- 10. Téléphone ---------- */
+@media (max-width: 767.98px) {
+  .barre { padding-block: .7rem; grid-template-columns: auto auto 1fr; column-gap: .85rem; }
+  .barre .logo { font-size: 1.45rem; }
+  .burger { display: block; grid-column: 1; grid-row: 1; }
+  .logo, .actions { grid-row: 1; }
+  .actions { gap: .7rem; font-size: .85rem; white-space: nowrap; }
+  .menu { display: none; flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem; max-height: 70vh; overflow-y: auto; }
+  .menu.ouvert { display: flex; }
+  .sous-menu { position: static; translate: none; visibility: visible; opacity: 1; border: 0; padding: 0 0 0 1rem; }
+  .diapo-contenu { grid-template-columns: 1fr; text-align: center; gap: .5rem; }
+  .diapo img { order: -1; max-height: 15rem; }
+  .section { padding-block: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveler { opacity: 1; translate: none; }
+}
